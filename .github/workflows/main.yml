@@ -24,6 +24,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Verificar arquivos e tasks do módulo app
+        run: |
+          ls -la
+          ls -la app || true
+          gradle :app:tasks --all --no-daemon || true
+
       - name: Gerar APK Debug
         run: gradle :app:assembleDebug --no-daemon
 
