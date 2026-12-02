@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -24,14 +24,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Verificar arquivos e tasks do módulo app
+      - name: Diagnosticar estrutura e Gradle
         run: |
-          ls -la
-          ls -la app || true
-          gradle :app:tasks --all --no-daemon || true
-
-      - name: Gerar APK Debug
-        run: gradle :app:assembleDebug --no-daemon
+          pwd
+          find . -maxdepth 4 -not -path '*/.*'
+          gradle :app:assembleDebug --no-daemon --stacktrace
 
       - name: Enviar APK como artefato
         uses: actions/upload-artifact@v4
